@@ -1,0 +1,974 @@
+{
+  "standard": "SMT-LIB 2.7",
+  "reference_revision": "2026-09-09",
+  "retrieved": "2026-10-02",
+  "sources": [
+    {
+      "name": "Core",
+      "url": "https://smt-lib.org/Theories/Core.smt2",
+      "page": "https://smt-lib.org/theories-Core.shtml",
+      "bytes": 1511,
+      "sha256": "2f587d919f385355b0300ee2b9e634a5bcae9292a91ecd6698bae6c380cd9243",
+      "version": "2.7",
+      "last_updated": "2024-07-21"
+    },
+    {
+      "name": "FixedSizeBitVectors",
+      "url": "https://smt-lib.org/Theories/FixedSizeBitVectors.smt2",
+      "page": "https://smt-lib.org/theories-FixedSizeBitVectors.shtml",
+      "bytes": 9491,
+      "sha256": "4a9efe49fb05b19fc5c98efe956f125e998b899e9e6d69396be790e09c9a70bc",
+      "version": "2.7",
+      "last_updated": "2025-09-09"
+    },
+    {
+      "name": "ArraysEx",
+      "url": "https://smt-lib.org/Theories/ArraysEx.smt2",
+      "page": "https://smt-lib.org/theories-ArraysEx.shtml",
+      "bytes": 1250,
+      "sha256": "4c22a8992aae0ca0e79899a804947750e923fc6b70fb0f8a24842ef276289578",
+      "version": "2.7",
+      "last_updated": "2024-07-21"
+    },
+    {
+      "name": "Ints",
+      "url": "https://smt-lib.org/Theories/Ints.smt2",
+      "page": "https://smt-lib.org/theories-Ints.shtml",
+      "bytes": 3329,
+      "sha256": "281677625ed086d2eb67057f109471511af4f68a0fe1c8a9fd9fc7610defe56a",
+      "version": "2.7",
+      "last_updated": "2026-01-16"
+    },
+    {
+      "name": "Reals",
+      "url": "https://smt-lib.org/Theories/Reals.smt2",
+      "page": "https://smt-lib.org/theories-Reals.shtml",
+      "bytes": 5080,
+      "sha256": "2767a6a6be424012a64aafe0291dad7b58390474951c73fb062d9359fe350ef6",
+      "version": "2.7",
+      "last_updated": "2024-07-21"
+    },
+    {
+      "name": "Reals_Ints",
+      "url": "https://smt-lib.org/Theories/Reals_Ints.smt2",
+      "page": "https://smt-lib.org/theories-Reals_Ints.shtml",
+      "bytes": 3197,
+      "sha256": "cc63f9f3ff51a2305f6cc663a944a04bfeddc0f5b43fcb54d95ce322fa5eafe5",
+      "version": "2.7",
+      "last_updated": "2024-07-21"
+    },
+    {
+      "name": "FloatingPoint",
+      "url": "https://smt-lib.org/Theories/FloatingPoint.smt2",
+      "page": "https://smt-lib.org/theories-FloatingPoint.shtml",
+      "bytes": 19276,
+      "sha256": "01be2b485f5b7504eb95ff6f5bbba0a321f8fc7c711bf3cd3c0926b90b43fe0c",
+      "version": "2.7",
+      "last_updated": "2024-07-21"
+    },
+    {
+      "name": "UnicodeStrings",
+      "url": "https://smt-lib.org/Theories/UnicodeStrings.smt2",
+      "page": "https://smt-lib.org/theories-UnicodeStrings.shtml",
+      "bytes": 26774,
+      "sha256": "0a7a6fc5e223d38be343549a9672865c18aa4451c6cf877b875a2932507a75cc",
+      "version": "2.7",
+      "last_updated": "2025-12-03"
+    },
+    {
+      "name": "HO-Core",
+      "url": "https://smt-lib.org/Theories/HO-Core.smt2",
+      "page": "https://smt-lib.org/theories-HO-Core.shtml",
+      "bytes": 1366,
+      "sha256": "9a8b7455d5261d8f3bdb2ef0ba5d9b8c127316de002c045fd283c2c1ef6c68c6",
+      "version": "2.7",
+      "last_updated": "2025-07-07"
+    },
+    {
+      "name": "QF_BV",
+      "url": "https://smt-lib.org/Logics/QF_BV.smt2",
+      "page": "https://smt-lib.org/logics-all.shtml",
+      "bytes": 12298,
+      "sha256": "0f84f71d1452f912b2aad8bfd036f9c04793610d51639d3bd9e7513e4200255f",
+      "version": "2.7",
+      "last_updated": "2025-02-25"
+    }
+  ],
+  "rows": [
+    {
+      "theory": "Core",
+      "operator": "true",
+      "rank": "Bool constant"
+    },
+    {
+      "theory": "Core",
+      "operator": "false",
+      "rank": "Bool constant"
+    },
+    {
+      "theory": "Core",
+      "operator": "not",
+      "rank": "Bool → Bool"
+    },
+    {
+      "theory": "Core",
+      "operator": "=>",
+      "rank": "Bool × Bool → Bool; right-assoc"
+    },
+    {
+      "theory": "Core",
+      "operator": "and",
+      "rank": "Bool × Bool → Bool; left-assoc"
+    },
+    {
+      "theory": "Core",
+      "operator": "or",
+      "rank": "Bool × Bool → Bool; left-assoc"
+    },
+    {
+      "theory": "Core",
+      "operator": "xor",
+      "rank": "Bool × Bool → Bool; left-assoc"
+    },
+    {
+      "theory": "Core",
+      "operator": "=",
+      "rank": "A × A → Bool; chainable"
+    },
+    {
+      "theory": "Core",
+      "operator": "distinct",
+      "rank": "A × A → Bool; pairwise"
+    },
+    {
+      "theory": "Core",
+      "operator": "ite",
+      "rank": "Bool × A × A → A"
+    },
+    {
+      "theory": "FixedSizeBitVectors",
+      "operator": "concat",
+      "rank": "BV(i) × BV(j) → BV(i+j)"
+    },
+    {
+      "theory": "FixedSizeBitVectors",
+      "operator": "extract",
+      "rank": "indexed i,j; BV(m) → BV(i−j+1)"
+    },
+    {
+      "theory": "FixedSizeBitVectors",
+      "operator": "bvnot",
+      "rank": "BV(m) → BV(m)"
+    },
+    {
+      "theory": "FixedSizeBitVectors",
+      "operator": "bvneg",
+      "rank": "BV(m) → BV(m)"
+    },
+    {
+      "theory": "FixedSizeBitVectors",
+      "operator": "bvand",
+      "rank": "BV(m) × BV(m) → BV(m)"
+    },
+    {
+      "theory": "FixedSizeBitVectors",
+      "operator": "bvor",
+      "rank": "BV(m) × BV(m) → BV(m)"
+    },
+    {
+      "theory": "FixedSizeBitVectors",
+      "operator": "bvadd",
+      "rank": "BV(m) × BV(m) → BV(m)"
+    },
+    {
+      "theory": "FixedSizeBitVectors",
+      "operator": "bvmul",
+      "rank": "BV(m) × BV(m) → BV(m)"
+    },
+    {
+      "theory": "FixedSizeBitVectors",
+      "operator": "bvudiv",
+      "rank": "BV(m) × BV(m) → BV(m)"
+    },
+    {
+      "theory": "FixedSizeBitVectors",
+      "operator": "bvurem",
+      "rank": "BV(m) × BV(m) → BV(m)"
+    },
+    {
+      "theory": "FixedSizeBitVectors",
+      "operator": "bvshl",
+      "rank": "BV(m) × BV(m) → BV(m)"
+    },
+    {
+      "theory": "FixedSizeBitVectors",
+      "operator": "bvlshr",
+      "rank": "BV(m) × BV(m) → BV(m)"
+    },
+    {
+      "theory": "FixedSizeBitVectors",
+      "operator": "bvult",
+      "rank": "BV(m) × BV(m) → Bool"
+    },
+    {
+      "theory": "FixedSizeBitVectors",
+      "operator": "bvnego",
+      "rank": "BV(m) → Bool"
+    },
+    {
+      "theory": "FixedSizeBitVectors",
+      "operator": "bvuaddo",
+      "rank": "BV(m) × BV(m) → Bool"
+    },
+    {
+      "theory": "FixedSizeBitVectors",
+      "operator": "bvsaddo",
+      "rank": "BV(m) × BV(m) → Bool"
+    },
+    {
+      "theory": "FixedSizeBitVectors",
+      "operator": "bvumulo",
+      "rank": "BV(m) × BV(m) → Bool"
+    },
+    {
+      "theory": "FixedSizeBitVectors",
+      "operator": "bvsmulo",
+      "rank": "BV(m) × BV(m) → Bool"
+    },
+    {
+      "theory": "FixedSizeBitVectors",
+      "operator": "ubv_to_int",
+      "rank": "BV(m) → Int"
+    },
+    {
+      "theory": "FixedSizeBitVectors",
+      "operator": "sbv_to_int",
+      "rank": "BV(m) → Int"
+    },
+    {
+      "theory": "FixedSizeBitVectors",
+      "operator": "int_to_bv",
+      "rank": "indexed m; Int → BV(m)"
+    },
+    {
+      "theory": "FixedSizeBitVectors",
+      "operator": "bvnand",
+      "rank": "BV(m) × BV(m) → BV(m)"
+    },
+    {
+      "theory": "FixedSizeBitVectors",
+      "operator": "bvnor",
+      "rank": "BV(m) × BV(m) → BV(m)"
+    },
+    {
+      "theory": "FixedSizeBitVectors",
+      "operator": "bvxor",
+      "rank": "BV(m) × BV(m) → BV(m)"
+    },
+    {
+      "theory": "FixedSizeBitVectors",
+      "operator": "bvxnor",
+      "rank": "BV(m) × BV(m) → BV(m)"
+    },
+    {
+      "theory": "FixedSizeBitVectors",
+      "operator": "bvsub",
+      "rank": "BV(m) × BV(m) → BV(m)"
+    },
+    {
+      "theory": "FixedSizeBitVectors",
+      "operator": "bvcomp",
+      "rank": "BV(m) × BV(m) → BV(1)"
+    },
+    {
+      "theory": "FixedSizeBitVectors",
+      "operator": "bvsdiv",
+      "rank": "BV(m) × BV(m) → BV(m)"
+    },
+    {
+      "theory": "FixedSizeBitVectors",
+      "operator": "bvsrem",
+      "rank": "BV(m) × BV(m) → BV(m)"
+    },
+    {
+      "theory": "FixedSizeBitVectors",
+      "operator": "bvsmod",
+      "rank": "BV(m) × BV(m) → BV(m)"
+    },
+    {
+      "theory": "FixedSizeBitVectors",
+      "operator": "bvashr",
+      "rank": "BV(m) × BV(m) → BV(m)"
+    },
+    {
+      "theory": "FixedSizeBitVectors",
+      "operator": "bvusubo",
+      "rank": "BV(m) × BV(m) → Bool"
+    },
+    {
+      "theory": "FixedSizeBitVectors",
+      "operator": "bvssubo",
+      "rank": "BV(m) × BV(m) → Bool"
+    },
+    {
+      "theory": "FixedSizeBitVectors",
+      "operator": "bvsdivo",
+      "rank": "BV(m) × BV(m) → Bool"
+    },
+    {
+      "theory": "FixedSizeBitVectors",
+      "operator": "repeat",
+      "rank": "indexed n≥1; BV(m) → BV(n*m)"
+    },
+    {
+      "theory": "FixedSizeBitVectors",
+      "operator": "zero_extend",
+      "rank": "indexed n≥0; BV(m) → BV(m+n)"
+    },
+    {
+      "theory": "FixedSizeBitVectors",
+      "operator": "sign_extend",
+      "rank": "indexed n≥0; BV(m) → BV(m+n)"
+    },
+    {
+      "theory": "FixedSizeBitVectors",
+      "operator": "rotate_left",
+      "rank": "indexed n≥0; BV(m) → BV(m)"
+    },
+    {
+      "theory": "FixedSizeBitVectors",
+      "operator": "rotate_right",
+      "rank": "indexed n≥0; BV(m) → BV(m)"
+    },
+    {
+      "theory": "FixedSizeBitVectors",
+      "operator": "bvule",
+      "rank": "BV(m) × BV(m) → Bool"
+    },
+    {
+      "theory": "FixedSizeBitVectors",
+      "operator": "bvugt",
+      "rank": "BV(m) × BV(m) → Bool"
+    },
+    {
+      "theory": "FixedSizeBitVectors",
+      "operator": "bvuge",
+      "rank": "BV(m) × BV(m) → Bool"
+    },
+    {
+      "theory": "FixedSizeBitVectors",
+      "operator": "bvslt",
+      "rank": "BV(m) × BV(m) → Bool"
+    },
+    {
+      "theory": "FixedSizeBitVectors",
+      "operator": "bvsle",
+      "rank": "BV(m) × BV(m) → Bool"
+    },
+    {
+      "theory": "FixedSizeBitVectors",
+      "operator": "bvsgt",
+      "rank": "BV(m) × BV(m) → Bool"
+    },
+    {
+      "theory": "FixedSizeBitVectors",
+      "operator": "bvsge",
+      "rank": "BV(m) × BV(m) → Bool"
+    },
+    {
+      "theory": "FixedSizeBitVectors",
+      "operator": "#bX",
+      "rank": "binary literal; width from digits"
+    },
+    {
+      "theory": "FixedSizeBitVectors",
+      "operator": "#xX",
+      "rank": "hexadecimal literal; width 4*digits"
+    },
+    {
+      "theory": "FixedSizeBitVectors",
+      "operator": "(_ bvX n)",
+      "rank": "indexed decimal literal; n>0, 0≤X<2^n"
+    },
+    {
+      "theory": "ArraysEx",
+      "operator": "select",
+      "rank": "Array(A,B) × A → B"
+    },
+    {
+      "theory": "ArraysEx",
+      "operator": "store",
+      "rank": "Array(A,B) × A × B → Array(A,B)"
+    },
+    {
+      "theory": "Ints",
+      "operator": "NUMERAL",
+      "rank": "Int literal"
+    },
+    {
+      "theory": "Ints",
+      "operator": "unary -",
+      "rank": "Int → Int"
+    },
+    {
+      "theory": "Ints",
+      "operator": "binary -",
+      "rank": "Int × Int → Int; left-assoc"
+    },
+    {
+      "theory": "Ints",
+      "operator": "+",
+      "rank": "Int × Int → Int; left-assoc"
+    },
+    {
+      "theory": "Ints",
+      "operator": "*",
+      "rank": "Int × Int → Int; left-assoc"
+    },
+    {
+      "theory": "Ints",
+      "operator": "**",
+      "rank": "Int × Int → Int"
+    },
+    {
+      "theory": "Ints",
+      "operator": "div",
+      "rank": "Int × Int → Int"
+    },
+    {
+      "theory": "Ints",
+      "operator": "mod",
+      "rank": "Int × Int → Int"
+    },
+    {
+      "theory": "Ints",
+      "operator": "abs",
+      "rank": "Int → Int"
+    },
+    {
+      "theory": "Ints",
+      "operator": "<=",
+      "rank": "Int × Int → Bool; chainable"
+    },
+    {
+      "theory": "Ints",
+      "operator": "<",
+      "rank": "Int × Int → Bool; chainable"
+    },
+    {
+      "theory": "Ints",
+      "operator": ">=",
+      "rank": "Int × Int → Bool; chainable"
+    },
+    {
+      "theory": "Ints",
+      "operator": ">",
+      "rank": "Int × Int → Bool; chainable"
+    },
+    {
+      "theory": "Ints",
+      "operator": "divisible",
+      "rank": "indexed n>0; Int → Bool"
+    },
+    {
+      "theory": "Reals",
+      "operator": "NUMERAL",
+      "rank": "Real literal"
+    },
+    {
+      "theory": "Reals",
+      "operator": "DECIMAL",
+      "rank": "Real literal"
+    },
+    {
+      "theory": "Reals",
+      "operator": "unary -",
+      "rank": "Real → Real"
+    },
+    {
+      "theory": "Reals",
+      "operator": "binary -",
+      "rank": "Real × Real → Real; left-assoc"
+    },
+    {
+      "theory": "Reals",
+      "operator": "+",
+      "rank": "Real × Real → Real; left-assoc"
+    },
+    {
+      "theory": "Reals",
+      "operator": "*",
+      "rank": "Real × Real → Real; left-assoc"
+    },
+    {
+      "theory": "Reals",
+      "operator": "/",
+      "rank": "Real × Real → Real; left-assoc"
+    },
+    {
+      "theory": "Reals",
+      "operator": "<=",
+      "rank": "Real × Real → Bool; chainable"
+    },
+    {
+      "theory": "Reals",
+      "operator": "<",
+      "rank": "Real × Real → Bool; chainable"
+    },
+    {
+      "theory": "Reals",
+      "operator": ">=",
+      "rank": "Real × Real → Bool; chainable"
+    },
+    {
+      "theory": "Reals",
+      "operator": ">",
+      "rank": "Real × Real → Bool; chainable"
+    },
+    {
+      "theory": "Reals_Ints",
+      "operator": "to_real",
+      "rank": "Int → Real"
+    },
+    {
+      "theory": "Reals_Ints",
+      "operator": "to_int",
+      "rank": "Real → Int; floor"
+    },
+    {
+      "theory": "Reals_Ints",
+      "operator": "is_int",
+      "rank": "Real → Bool"
+    },
+    {
+      "theory": "FloatingPoint",
+      "operator": "roundNearestTiesToEven",
+      "rank": "RoundingMode constant"
+    },
+    {
+      "theory": "FloatingPoint",
+      "operator": "RNE",
+      "rank": "alias of roundNearestTiesToEven"
+    },
+    {
+      "theory": "FloatingPoint",
+      "operator": "roundNearestTiesToAway",
+      "rank": "RoundingMode constant"
+    },
+    {
+      "theory": "FloatingPoint",
+      "operator": "RNA",
+      "rank": "alias of roundNearestTiesToAway"
+    },
+    {
+      "theory": "FloatingPoint",
+      "operator": "roundTowardPositive",
+      "rank": "RoundingMode constant"
+    },
+    {
+      "theory": "FloatingPoint",
+      "operator": "RTP",
+      "rank": "alias of roundTowardPositive"
+    },
+    {
+      "theory": "FloatingPoint",
+      "operator": "roundTowardNegative",
+      "rank": "RoundingMode constant"
+    },
+    {
+      "theory": "FloatingPoint",
+      "operator": "RTN",
+      "rank": "alias of roundTowardNegative"
+    },
+    {
+      "theory": "FloatingPoint",
+      "operator": "roundTowardZero",
+      "rank": "RoundingMode constant"
+    },
+    {
+      "theory": "FloatingPoint",
+      "operator": "RTZ",
+      "rank": "alias of roundTowardZero"
+    },
+    {
+      "theory": "FloatingPoint",
+      "operator": "fp",
+      "rank": "BV(1) × BV(eb) × BV(sb−1) → FP(eb,sb)"
+    },
+    {
+      "theory": "FloatingPoint",
+      "operator": "+oo",
+      "rank": "indexed eb,sb; FP(eb,sb) constant"
+    },
+    {
+      "theory": "FloatingPoint",
+      "operator": "-oo",
+      "rank": "indexed eb,sb; FP(eb,sb) constant"
+    },
+    {
+      "theory": "FloatingPoint",
+      "operator": "+zero",
+      "rank": "indexed eb,sb; FP(eb,sb) constant"
+    },
+    {
+      "theory": "FloatingPoint",
+      "operator": "-zero",
+      "rank": "indexed eb,sb; FP(eb,sb) constant"
+    },
+    {
+      "theory": "FloatingPoint",
+      "operator": "NaN",
+      "rank": "indexed eb,sb; FP(eb,sb) constant"
+    },
+    {
+      "theory": "FloatingPoint",
+      "operator": "fp.abs",
+      "rank": "FP → FP"
+    },
+    {
+      "theory": "FloatingPoint",
+      "operator": "fp.neg",
+      "rank": "FP → FP"
+    },
+    {
+      "theory": "FloatingPoint",
+      "operator": "fp.add",
+      "rank": "RM × FP × FP → FP"
+    },
+    {
+      "theory": "FloatingPoint",
+      "operator": "fp.sub",
+      "rank": "RM × FP × FP → FP"
+    },
+    {
+      "theory": "FloatingPoint",
+      "operator": "fp.mul",
+      "rank": "RM × FP × FP → FP"
+    },
+    {
+      "theory": "FloatingPoint",
+      "operator": "fp.div",
+      "rank": "RM × FP × FP → FP"
+    },
+    {
+      "theory": "FloatingPoint",
+      "operator": "fp.fma",
+      "rank": "RM × FP × FP × FP → FP"
+    },
+    {
+      "theory": "FloatingPoint",
+      "operator": "fp.sqrt",
+      "rank": "RM × FP → FP"
+    },
+    {
+      "theory": "FloatingPoint",
+      "operator": "fp.roundToIntegral",
+      "rank": "RM × FP → FP"
+    },
+    {
+      "theory": "FloatingPoint",
+      "operator": "fp.rem",
+      "rank": "FP × FP → FP"
+    },
+    {
+      "theory": "FloatingPoint",
+      "operator": "fp.min",
+      "rank": "FP × FP → FP"
+    },
+    {
+      "theory": "FloatingPoint",
+      "operator": "fp.max",
+      "rank": "FP × FP → FP"
+    },
+    {
+      "theory": "FloatingPoint",
+      "operator": "fp.leq",
+      "rank": "FP × FP → Bool; chainable"
+    },
+    {
+      "theory": "FloatingPoint",
+      "operator": "fp.lt",
+      "rank": "FP × FP → Bool; chainable"
+    },
+    {
+      "theory": "FloatingPoint",
+      "operator": "fp.geq",
+      "rank": "FP × FP → Bool; chainable"
+    },
+    {
+      "theory": "FloatingPoint",
+      "operator": "fp.gt",
+      "rank": "FP × FP → Bool; chainable"
+    },
+    {
+      "theory": "FloatingPoint",
+      "operator": "fp.eq",
+      "rank": "FP × FP → Bool; chainable"
+    },
+    {
+      "theory": "FloatingPoint",
+      "operator": "fp.isNormal",
+      "rank": "FP → Bool"
+    },
+    {
+      "theory": "FloatingPoint",
+      "operator": "fp.isSubnormal",
+      "rank": "FP → Bool"
+    },
+    {
+      "theory": "FloatingPoint",
+      "operator": "fp.isZero",
+      "rank": "FP → Bool"
+    },
+    {
+      "theory": "FloatingPoint",
+      "operator": "fp.isInfinite",
+      "rank": "FP → Bool"
+    },
+    {
+      "theory": "FloatingPoint",
+      "operator": "fp.isNaN",
+      "rank": "FP → Bool"
+    },
+    {
+      "theory": "FloatingPoint",
+      "operator": "fp.isNegative",
+      "rank": "FP → Bool"
+    },
+    {
+      "theory": "FloatingPoint",
+      "operator": "fp.isPositive",
+      "rank": "FP → Bool"
+    },
+    {
+      "theory": "FloatingPoint",
+      "operator": "to_fp [reinterpret BV]",
+      "rank": "indexed eb,sb; BV(eb+sb) → FP(eb,sb)"
+    },
+    {
+      "theory": "FloatingPoint",
+      "operator": "to_fp [FP conversion]",
+      "rank": "indexed eb,sb; RM × FP(mb,nb) → FP(eb,sb)"
+    },
+    {
+      "theory": "FloatingPoint",
+      "operator": "to_fp [Real conversion]",
+      "rank": "indexed eb,sb; RM × Real → FP(eb,sb)"
+    },
+    {
+      "theory": "FloatingPoint",
+      "operator": "to_fp [signed BV]",
+      "rank": "indexed eb,sb; RM × BV(m) → FP(eb,sb)"
+    },
+    {
+      "theory": "FloatingPoint",
+      "operator": "to_fp_unsigned",
+      "rank": "indexed eb,sb; RM × BV(m) → FP(eb,sb)"
+    },
+    {
+      "theory": "FloatingPoint",
+      "operator": "fp.to_ubv",
+      "rank": "indexed m; RM × FP → BV(m)"
+    },
+    {
+      "theory": "FloatingPoint",
+      "operator": "fp.to_sbv",
+      "rank": "indexed m; RM × FP → BV(m)"
+    },
+    {
+      "theory": "FloatingPoint",
+      "operator": "fp.to_real",
+      "rank": "FP → Real"
+    },
+    {
+      "theory": "UnicodeStrings",
+      "operator": "_ char H",
+      "rank": "indexed code point; String constant"
+    },
+    {
+      "theory": "UnicodeStrings",
+      "operator": "STRING",
+      "rank": "String literal"
+    },
+    {
+      "theory": "UnicodeStrings",
+      "operator": "str.++",
+      "rank": "String × String → String; left-assoc"
+    },
+    {
+      "theory": "UnicodeStrings",
+      "operator": "str.len",
+      "rank": "String → Int"
+    },
+    {
+      "theory": "UnicodeStrings",
+      "operator": "str.<",
+      "rank": "String × String → Bool; chainable"
+    },
+    {
+      "theory": "UnicodeStrings",
+      "operator": "str.<=",
+      "rank": "String × String → Bool; chainable"
+    },
+    {
+      "theory": "UnicodeStrings",
+      "operator": "str.to_re",
+      "rank": "String → RegLan"
+    },
+    {
+      "theory": "UnicodeStrings",
+      "operator": "str.in_re",
+      "rank": "String × RegLan → Bool"
+    },
+    {
+      "theory": "UnicodeStrings",
+      "operator": "re.none",
+      "rank": "RegLan constant"
+    },
+    {
+      "theory": "UnicodeStrings",
+      "operator": "re.all",
+      "rank": "RegLan constant"
+    },
+    {
+      "theory": "UnicodeStrings",
+      "operator": "re.allchar",
+      "rank": "RegLan constant"
+    },
+    {
+      "theory": "UnicodeStrings",
+      "operator": "re.++",
+      "rank": "RegLan × RegLan → RegLan; left-assoc"
+    },
+    {
+      "theory": "UnicodeStrings",
+      "operator": "re.union",
+      "rank": "RegLan × RegLan → RegLan; left-assoc"
+    },
+    {
+      "theory": "UnicodeStrings",
+      "operator": "re.inter",
+      "rank": "RegLan × RegLan → RegLan; left-assoc"
+    },
+    {
+      "theory": "UnicodeStrings",
+      "operator": "re.diff",
+      "rank": "RegLan × RegLan → RegLan; left-assoc"
+    },
+    {
+      "theory": "UnicodeStrings",
+      "operator": "re.*",
+      "rank": "RegLan → RegLan"
+    },
+    {
+      "theory": "UnicodeStrings",
+      "operator": "re.comp",
+      "rank": "RegLan → RegLan"
+    },
+    {
+      "theory": "UnicodeStrings",
+      "operator": "re.+",
+      "rank": "RegLan → RegLan"
+    },
+    {
+      "theory": "UnicodeStrings",
+      "operator": "re.opt",
+      "rank": "RegLan → RegLan"
+    },
+    {
+      "theory": "UnicodeStrings",
+      "operator": "str.at",
+      "rank": "String × Int → String"
+    },
+    {
+      "theory": "UnicodeStrings",
+      "operator": "str.substr",
+      "rank": "String × Int × Int → String"
+    },
+    {
+      "theory": "UnicodeStrings",
+      "operator": "str.prefixof",
+      "rank": "String × String → Bool"
+    },
+    {
+      "theory": "UnicodeStrings",
+      "operator": "str.suffixof",
+      "rank": "String × String → Bool"
+    },
+    {
+      "theory": "UnicodeStrings",
+      "operator": "str.contains",
+      "rank": "String × String → Bool"
+    },
+    {
+      "theory": "UnicodeStrings",
+      "operator": "str.indexof",
+      "rank": "String × String × Int → Int"
+    },
+    {
+      "theory": "UnicodeStrings",
+      "operator": "str.replace",
+      "rank": "String × String × String → String"
+    },
+    {
+      "theory": "UnicodeStrings",
+      "operator": "str.replace_all",
+      "rank": "String × String × String → String"
+    },
+    {
+      "theory": "UnicodeStrings",
+      "operator": "str.replace_re",
+      "rank": "String × RegLan × String → String"
+    },
+    {
+      "theory": "UnicodeStrings",
+      "operator": "str.replace_re_all",
+      "rank": "String × RegLan × String → String"
+    },
+    {
+      "theory": "UnicodeStrings",
+      "operator": "re.range",
+      "rank": "String × String → RegLan"
+    },
+    {
+      "theory": "UnicodeStrings",
+      "operator": "re.^",
+      "rank": "indexed n≥0; RegLan → RegLan"
+    },
+    {
+      "theory": "UnicodeStrings",
+      "operator": "re.loop",
+      "rank": "indexed n1,n2≥0; RegLan → RegLan"
+    },
+    {
+      "theory": "UnicodeStrings",
+      "operator": "str.is_digit",
+      "rank": "String → Bool"
+    },
+    {
+      "theory": "UnicodeStrings",
+      "operator": "str.to_code",
+      "rank": "String → Int"
+    },
+    {
+      "theory": "UnicodeStrings",
+      "operator": "str.to_int",
+      "rank": "String → Int"
+    },
+    {
+      "theory": "UnicodeStrings",
+      "operator": "str.from_code",
+      "rank": "Int → String"
+    },
+    {
+      "theory": "UnicodeStrings",
+      "operator": "str.from_int",
+      "rank": "Int → String"
+    },
+    {
+      "theory": "HO-Core",
+      "operator": "@",
+      "rank": "(-> A B) × A → B; left-assoc"
+    }
+  ]
+}
