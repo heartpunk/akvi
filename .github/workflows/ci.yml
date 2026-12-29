@@ -1,0 +1,30 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    uses: heartpunk/ifrl/.github/workflows/actions-audit.yml@e976728d8d315092bd9ada34cb7f0c70639ba284
+  python:
+    uses: heartpunk/ifrl/.github/workflows/python-baseline.yml@e976728d8d315092bd9ada34cb7f0c70639ba284
+    with:
+      baseline-ref: e976728d8d315092bd9ada34cb7f0c70639ba284
+      nix-shell: '.#python-ci'
+      # Manual runs and new branches compare against the public source snapshot.
+      lint-base-sha: ${{ github.event.pull_request.base.sha || (github.event.before != '0000000000000000000000000000000000000000' && github.event.before) || 'de1bf13e7f3c88df384102ba1cd8f77955170bea' }}
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086
+      - name: Test TinyMemory and build the public DynamoRIO clients
+        run: nix develop .#native-ci --no-update-lock-file --command bash .ci/native.sh

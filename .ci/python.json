@@ -1,0 +1,4 @@
+{
+  "sources": ["experiments/parse_exhaustive_trace.py", "tests"],
+  "tests": [["-m", "unittest", "discover", "-s", "tests", "-v"]]
+}
