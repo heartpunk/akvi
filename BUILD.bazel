@@ -1,0 +1,109 @@
+load("@rules_python//python:defs.bzl", "py_library", "py_test")
+load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_test")
+load("@rules_shell//shell:sh_test.bzl", "sh_test")
+
+py_library(
+    name = "trace_parser",
+    srcs = ["experiments/parse_exhaustive_trace.py"],
+)
+
+# The other tools consume external experiment data. Compile their sources
+# without requiring a trace or a research checkout for the parser tests.
+py_library(
+    name = "trace_tools",
+    srcs = glob(
+        ["experiments/**/*.py"],
+        allow_empty = False,
+        exclude = ["experiments/parse_exhaustive_trace.py"],
+    ),
+    precompile = "enabled",
+    deps = [":trace_parser"],
+)
+
+py_test(
+    name = "parser_test",
+    srcs = glob(
+        ["tests/test*.py"],
+        allow_empty = False,
+    ),
+    args = [
+        "discover",
+        "-s",
+        "tests",
+        "-v",
+    ],
+    main_module = "unittest",
+    deps = [":trace_parser"],
+)
+
+rust_test(
+    name = "tinymemory_test",
+    srcs = ["experiments/tinymemory.rs"],
+    args = ["--test-threads=1"],
+    crate_root = "experiments/tinymemory.rs",
+    edition = "2021",
+)
+
+[
+    rust_binary(
+        name = name,
+        srcs = [
+            root,
+            "experiments/tinymemory.rs",
+        ],
+        crate_root = root,
+        edition = "2021",
+    )
+    for name, root in {
+        "driver": "experiments/driver.rs",
+        "two_lane_driver": "experiments/two-lane-driver.rs",
+    }.items()
+]
+
+sh_test(
+    name = "drivers_test",
+    srcs = [".ci/drivers.sh"],
+    args = [
+        "$(rootpath :driver)",
+        "$(rootpath :two_lane_driver)",
+    ],
+    data = [
+        ":driver",
+        ":two_lane_driver",
+    ],
+)
+
+_DYNAMORIO_PLATFORM = [
+    "@platforms//os:linux",
+    "@platforms//cpu:x86_64",
+]
+
+genrule(
+    name = "dynamorio_clients",
+    srcs = ["dynamorio-clients/CMakeLists.txt"] + glob(
+        ["dynamorio-clients/*.c"],
+        allow_empty = False,
+    ),
+    outs = [
+        "clients/libexhaustive_trace.so",
+        "clients/libexhaustive_window.so",
+        "clients/libmemval_complete.so",
+    ],
+    cmd = """set -euo pipefail
+work=$$(mktemp -d)
+trap 'rm -rf -- "$$work"' EXIT
+cmake -S dynamorio-clients -B "$$work" -DDynamoRIO_DIR="$${DYNAMORIO_DIR:?}/cmake"
+cmake --build "$$work" --parallel 2
+for output in $(OUTS); do cp "$$work/$${output##*/}" "$$output"; done
+""",
+    tags = ["no-remote"],
+    target_compatible_with = _DYNAMORIO_PLATFORM,
+)
+
+sh_test(
+    name = "dynamorio_test",
+    srcs = [".ci/client-smoke.sh"],
+    data = [":dynamorio_clients"],
+    tags = ["no-remote"],
+    target_compatible_with = _DYNAMORIO_PLATFORM,
+)

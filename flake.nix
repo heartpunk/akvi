@@ -1,21 +1,29 @@
 {
   description = "Concrete trace investigation development tools";
-  inputs.ifrl.url = "github:heartpunk/ifrl/e976728d8d315092bd9ada34cb7f0c70639ba284";
+  inputs.ifrl.url = "github:heartpunk/ifrl/5f67049576962b25e664515a1b1db4b8dc6eeb24";
   inputs.nixpkgs.follows = "ifrl/nixpkgs";
   inputs.rust-overlay.follows = "ifrl/rust-overlay";
   outputs = { nixpkgs, rust-overlay, ifrl, ... }:
     let systems = [ "x86_64-linux" "aarch64-darwin" ];
     in { devShells = nixpkgs.lib.genAttrs systems (system:
       let pkgs = import nixpkgs { inherit system; overlays = [ rust-overlay.overlays.default ]; };
+        bazel = import "${ifrl}/nix/bazel.nix" { inherit pkgs; };
+        python = pkgs.python312.withPackages (ps: [ ps.coverage ]);
       in pkgs.lib.optionalAttrs pkgs.stdenv.isLinux {
         native-ci = pkgs.mkShell {
-          packages = [ pkgs.rust-bin.stable."1.95.0".default pkgs.cmake ];
+          IFRL_SRC = ifrl.outPath;
+          packages = [ bazel pkgs.git pkgs.python312 pkgs.binutils pkgs.rust-bin.stable."1.95.0".default pkgs.cmake ];
           DYNAMORIO_DIR = pkgs.callPackage ./nix/dynamorio.nix {};
         };
       } // {
-        python-ci = pkgs.mkShellNoCC {
+        # Bazel's Python bootstrap resolves the local C/C++ toolchain.
+        python-ci = pkgs.mkShell {
+          IFRL_SRC = ifrl.outPath;
+          IFRL_NIX_PYTHON_ROOT = python;
+          IFRL_NIX_PYTHON_RUNTIME = pkgs.python312;
           packages = [
-            (pkgs.python312.withPackages (ps: [ ps.coverage ]))
+            bazel
+            python
             pkgs.ruff
             pkgs.git
           ];

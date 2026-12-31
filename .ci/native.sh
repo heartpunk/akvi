@@ -1,18 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-mkdir -p build
-rustc --edition=2021 --test experiments/tinymemory.rs -o build/tinymemory-tests
-build/tinymemory-tests --test-threads=1
-rustc --edition=2021 experiments/driver.rs -o build/driver
-rustc --edition=2021 experiments/two-lane-driver.rs -o build/two-lane-driver
-actual=$(build/driver 7 -2)
-test "$actual" = 'result=5 pc=4'
-actual=$(build/two-lane-driver branch 1 2)
-test "$actual" = 'pc=4'
-actual=$(build/two-lane-driver memory 64 42 0)
-test "$actual" = 'loaded=42 pc=8'
-
-cmake -S dynamorio-clients -B build/clients -DDynamoRIO_DIR="${DYNAMORIO_DIR:?}/cmake"
-cmake --build build/clients --parallel 2
-bash .ci/client-smoke.sh
+root=${IFRL_CI_ROOT:-${IFRL_SRC:?run inside nix develop .#native-ci}}
+shell=()
+if [[ -z ${DYNAMORIO_DIR:-} ]]; then shell=(--nix-shell .#native-ci); fi
+export IFRL_BUILDBUDDY_IMAGE=ghcr.io/heartpunk/ifrl-buildbuddy-worker@sha256:88a4fcdbf79f1954f3ad51ac9e69b29e0f86e8866ddba60ea3cf758d7963cb7d
+# The native worker can compile Rust. The Nix SDK and drrun are host-only.
+exec bash "$root/ci/bazel.sh" "${shell[@]}" test \
+  --lockfile_mode=error --override_module="ifrl=$root" --strategy=Genrule=local --strategy=TestRunner=local \
+  --action_env=PATH --action_env=DYNAMORIO_DIR --test_env=DYNAMORIO_DIR --test_env=PATH \
+  //:tinymemory_test //:drivers_test //:dynamorio_test

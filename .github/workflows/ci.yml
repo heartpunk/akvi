@@ -1,6 +1,7 @@
 name: CI
 on:
   pull_request:
+  merge_group:
   push:
     branches: [main]
   workflow_dispatch:
@@ -10,14 +11,25 @@ permissions:
 
 jobs:
   audit:
-    uses: heartpunk/ifrl/.github/workflows/actions-audit.yml@e976728d8d315092bd9ada34cb7f0c70639ba284
+    uses: heartpunk/ifrl/.github/workflows/actions-audit.yml@5f67049576962b25e664515a1b1db4b8dc6eeb24
   python:
-    uses: heartpunk/ifrl/.github/workflows/python-baseline.yml@e976728d8d315092bd9ada34cb7f0c70639ba284
+    uses: heartpunk/ifrl/.github/workflows/python-baseline.yml@5f67049576962b25e664515a1b1db4b8dc6eeb24
     with:
-      baseline-ref: e976728d8d315092bd9ada34cb7f0c70639ba284
+      baseline-ref: 5f67049576962b25e664515a1b1db4b8dc6eeb24
       nix-shell: '.#python-ci'
       # Manual runs and new branches compare against the public source snapshot.
-      lint-base-sha: ${{ github.event.pull_request.base.sha || (github.event.before != '0000000000000000000000000000000000000000' && github.event.before) || 'de1bf13e7f3c88df384102ba1cd8f77955170bea' }}
+      lint-base-sha: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || (github.event.before != '0000000000000000000000000000000000000000' && github.event.before) || 'de1bf13e7f3c88df384102ba1cd8f77955170bea' }}
+      bazel: true
+    secrets:
+      BUILDBUDDY_API_KEY: >-
+        ${{ github.repository == 'heartpunk/akvi' && github.event.repository.id == 1515851431 &&
+            github.event.repository.owner.id == 114833 && github.actor && github.actor != 'dependabot[bot]' &&
+            ((github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+             (github.event_name == 'pull_request' && github.event.pull_request.head.repo.id == github.event.repository.id &&
+              github.event.pull_request.head.repo.full_name == github.repository &&
+              github.event.pull_request.user.login && github.event.pull_request.user.login != 'dependabot[bot]')) &&
+            vars.IFRL_BUILDBUDDY_MODE != 'local' && secrets.BUILDBUDDY_API_KEY || '' }}
+
   native:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -25,6 +37,30 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: heartpunk/ifrl
+          ref: 5f67049576962b25e664515a1b1db4b8dc6eeb24
+          path: .ifrl-ci
+          persist-credentials: false
+      - name: Verify the event checkout and shared Bazel pin
+        env:
+          BASELINE: 5f67049576962b25e664515a1b1db4b8dc6eeb24
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C .ifrl-ci rev-parse HEAD)" = "$BASELINE"
+          python3 -I .ifrl-ci/ci/suite_refs.py --ifrl-pin "$BASELINE"
       - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086
       - name: Test TinyMemory and exercise the public DynamoRIO clients
-        run: nix develop .#native-ci --no-update-lock-file --command bash .ci/native.sh
+        env:
+          IFRL_BUILDBUDDY_MODE: ${{ vars.IFRL_BUILDBUDDY_MODE }}
+          IFRL_BUILDBUDDY_CHUNKING: ${{ vars.IFRL_BUILDBUDDY_CHUNKING }}
+          BUILDBUDDY_API_KEY: >-
+            ${{ github.repository == 'heartpunk/akvi' && github.event.repository.id == 1515851431 &&
+                github.event.repository.owner.id == 114833 && github.actor && github.actor != 'dependabot[bot]' &&
+                ((github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+                 (github.event_name == 'pull_request' && github.event.pull_request.head.repo.id == github.event.repository.id &&
+                  github.event.pull_request.head.repo.full_name == github.repository &&
+                  github.event.pull_request.user.login && github.event.pull_request.user.login != 'dependabot[bot]')) &&
+                vars.IFRL_BUILDBUDDY_MODE != 'local' && secrets.BUILDBUDDY_API_KEY || '' }}
+        run: bash .ifrl-ci/ci/bazel.sh --nix-shell .#native-ci hook .ci/native.sh

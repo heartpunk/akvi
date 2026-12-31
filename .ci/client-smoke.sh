@@ -21,7 +21,7 @@ end_probe:
 ASM
 
 drrun=$DYNAMORIO_DIR/bin64/drrun
-clients=$PWD/build/clients
+clients=$PWD/clients
 cd "$work"
 symbol() { nm probe | awk -v name="$1" '$3 == name {print "0x" $1; found=1} END {exit !found}'; }
 begin=$(symbol begin_probe)
@@ -41,6 +41,7 @@ done
 # memval_complete names its log after the only thread. Reserve that exact
 # path before exec and clean it up even if the client fails to load.
 echo "Testing memval_complete"
+# shellcheck disable=SC2016 # The child reserves its own PID-based log.
 timeout 10 bash -c '
     set -eC
     log=/tmp/memval_complete.$$.log
